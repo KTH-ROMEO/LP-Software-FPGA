@@ -33,7 +33,6 @@ port (
 end Interrupt_Generator;
 architecture architecture_Interrupt_Generator of Interrupt_Generator is
 
-    signal state : std_logic;
 
     signal counter : std_logic_vector(9 downto 0);
 
@@ -42,21 +41,18 @@ begin
 process(clk, reset)
 begin
     if reset /= '0' then
-        state <= '1';
+        counter <= (others => '0');
         uC_interrupt <= '0';
 
     elsif rising_edge(clk) then
         counter <= counter + 1;
 
-        if counter(9) then
-            if afull then
-                uC_interrupt <= '1';
-            end if;
+        if counter(9) = '1' and afull = '1' then
+            uC_interrupt <= '1';
         else
             uC_interrupt <= '0';
         end if;
     end if;
-
 end process;
 
 end architecture_Interrupt_Generator;

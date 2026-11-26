@@ -26,6 +26,7 @@ port (
 
     sc_new     : IN std_logic;
     sc_data    : IN std_logic_vector(63 downto 0);
+    sw_end     : IN std_logic;
 
     swt_wdata : OUT std_logic_vector(15 downto 0);
     swt_waddr : OUT std_logic_vector(7 downto 0);
@@ -47,6 +48,8 @@ port (
     
     Bias_enabled            : OUT std_logic;
     Sweep_enabled           : OUT std_logic;
+    FIFO_CLEAR              : OUT std_logic;
+    swt_nof_sweeps          : OUT std_logic_vector(15 downto 0);
     swt_nof_steps           : OUT std_logic_vector(7 downto 0);
     swt_samples_per_step    : OUT std_logic_vector(15 downto 0);
     swt_samples_per_point   : OUT std_logic_vector(15 downto 0);
@@ -97,6 +100,13 @@ architecture architecture_General_Controller of General_Controller is
     type byte_array_type    is array(0 to 11) of std_logic_vector(7 downto 0);          -- array of bytes used for sending in TX FSM
     subtype hk_period_cnt_type is natural range 0 to 3780;                               -- used for HK periodic counters 
 
+
+    type sweep_start_state_type is (START_IDLE, START_RESET, START_RELEASE);
+
+    signal sweep_start_state : sweep_start_state_type := START_IDLE;
+    signal sweep_start_counter : integer range 0 to 31 := 0;
+
+
     -- Internal versions of sweep table memory interface OUT ports
     signal swt_wdata_i : std_logic_vector(15 downto 0) := (others => '0');
     signal swt_waddr_i : std_logic_vector(7 downto 0)  := (others => '0');
@@ -124,8 +134,8 @@ architecture architecture_General_Controller of General_Controller is
     signal cb_voltage_tx   : std_logic_vector(31 downto 0) := (others => '0');
     signal swt_probe_id    : std_logic_vector(7 downto 0)  := (others => '0');
     signal swt_sweep_cnt   : std_logic_vector(15 downto 0) := (others => '0');
-    signal nof_sweeps      : std_logic_vector(7 downto 0)  := (others => '0');
-    signal sweep_period    : std_logic_vector(7 downto 0)  := (others => '0');
+    signal nof_sweeps      : std_logic_vector(15 downto 0)  := (others => '0');
+    signal sweep_period    : std_logic_vector(15 downto 0)  := (others => '0');
 
     signal swt_read_value  : std_logic_vector(15 downto 0) := (others => '0');
 
@@ -147,9 +157,9 @@ architecture architecture_General_Controller of General_Controller is
     signal received_byte            : std_logic_vector(7 downto 0) := (others => '0');
     signal command_byte             : std_logic_vector(7 downto 0) := (others => '0');
     signal current_command          : std_logic_vector(4 downto 0) := (others => '0');
-    signal expected_payload_length  : integer range 0 to 7 := 0;
+    signal expected_payload_length  : integer range 0 to 4 := 0;
     signal payload_buffer           : payload_array_type := (others => (others => '0'));
-    signal payload_index            : integer range 0 to 7 := 0;
+    signal payload_index            : integer range 0 to 3 := 0;
     signal rx_context               : rx_context_type := CTX_PREAMBLE;
 
     -- RX-generated TX request strobes
@@ -342,6 +352,7 @@ begin
     swt_ren   <= swt_ren_i;
 
     swt_nof_steps         <= swt_nof_steps_i;
+    swt_nof_sweeps        <= nof_sweeps;
     swt_samples_per_step  <= swt_samples_per_step_i;
     swt_samples_per_point <= swt_samples_per_point_i;
     swt_sample_skip       <= swt_sample_skip_i;
@@ -524,6 +535,11 @@ begin
             err_impossible_branch_evt    <= '0';
             err_fsm_illegal_state_rx_evt <= '0';
 
+    
+            FIFO_CLEAR <= '0';
+            sweep_start_state <= START_IDLE;
+            sweep_start_counter <= 0;
+
             swt_single_read_req  <= '0';
             swt_single_write_req <= '0';
             swt_req_probe_id     <= (others => '0');
@@ -573,6 +589,32 @@ begin
             gyro_cnt_reset_req      <= '0';
             err_pkt_cnt_reset_req   <= '0';
             timestamp_cnt_reset_req <= '0';
+
+
+            case sweep_start_state is
+
+                when START_IDLE =>
+                    null;
+
+                when START_RESET =>
+                    if sweep_start_counter = 31 then
+                        FIFO_CLEAR <= '0';
+                        sweep_start_counter <= 0;
+                        sweep_start_state <= START_RELEASE;
+                    else
+                        sweep_start_counter <= sweep_start_counter + 1;
+                    end if;
+
+                when START_RELEASE =>
+                    if sweep_start_counter = 31 then
+                        Sweep_enabled <= '1';
+                        sweep_start_counter <= 0;
+                        sweep_start_state <= START_IDLE;
+                    else
+                        sweep_start_counter <= sweep_start_counter + 1;
+                    end if;
+
+            end case;
 
             case rx_state is
 
@@ -702,11 +744,16 @@ begin
                              
                         -- Activate Sweep mode
                         when "01010" =>
-                            Sweep_enabled <= '1';
-                            cb_mode       <= '0';
-                            swt_sweep_cnt <= std_logic_vector(unsigned(swt_sweep_cnt) + unsigned(nof_sweeps));
-                            nof_sweeps    <= payload_buffer(0);
-                            sweep_period  <= payload_buffer(1);
+                            if sweep_start_state = START_IDLE and (payload_buffer(0) & payload_buffer(1)) /= x"0000" then
+                                FIFO_CLEAR <= '1';
+                                sweep_start_state <= START_RESET;
+                                sweep_start_counter <= 0;
+                                Bias_enabled <= '0';
+                                cb_mode <= '0';
+                                swt_sweep_cnt <= std_logic_vector(unsigned(swt_sweep_cnt)+(unsigned(payload_buffer(0)) & unsigned(payload_buffer(1))));
+                                nof_sweeps <= payload_buffer(0) & payload_buffer(1);
+                                sweep_period <= payload_buffer(2) & payload_buffer(3);
+                            end if;
 
                         -- Readback Sweep Count
                         when "01011" =>
@@ -1389,7 +1436,7 @@ begin
                     start_tx <= '1';
 
                 elsif const_volt_tx_flag = '1' then
-                    msg_2send <= vector_2array(PREAMBLE_1 & PREAMBLE_2 & "00100" & "001"  & cb_voltage_tx & (31 downto 0 => '0') & POSTAMBLE);
+                    msg_2send <= vector_2array(PREAMBLE_1 & PREAMBLE_2 & "00100" & "000"  & cb_voltage_tx & (31 downto 0 => '0') & POSTAMBLE);
                     const_volt_tx_flag <= '0';
                     start_tx <= '1';
 

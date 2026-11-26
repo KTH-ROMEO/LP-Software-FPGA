@@ -21,6 +21,9 @@ entity ADC_READ is
         AB          : in  std_logic;
         ABSY        : in  std_logic;
         CNV         : in std_logic;    -- Conversion ADC (Slow Clock)
+
+        SW_EN : in std_logic;
+        CB_EN : in std_logic;
         ------------------------------------------------
         --ADC output
         ACS         : out std_logic;
@@ -36,7 +39,9 @@ entity ADC_READ is
         --DATA_c6                : OUT std_logic_vector(17 downto 0);
         --DATA_c7                : OUT std_logic_vector(17 downto 0);
         
-        exp_new_data    : OUT std_logic        
+        exp_new_data    : OUT std_logic;
+        ADC_BUSY     : OUT std_logic
+
        );
 
 end ADC_READ;
@@ -54,6 +59,7 @@ architecture behavioral of ADC_READ is
     ---------------------------------------------------------------------
 
 begin
+    ADC_BUSY <= '0' when state = "00000001" else '1';
     ACS <= CS;
     --------------------------
     -- state machine to set out 
@@ -88,7 +94,7 @@ begin
                     ACLK <= '1';
                     cnt_chan <= "00";
 
-                    if (CNV = '0') and (old_cnv = '1') then 
+                    if (CNV = '0') and (old_cnv = '1') and (SW_EN = '1' or CB_EN = '1') then 
                         state <= "00000010";
                     else 
                         state <= "00000001";

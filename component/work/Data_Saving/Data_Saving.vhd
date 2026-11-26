@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Created by SmartDesign Wed Jul 22 17:52:41 2026
+-- Created by SmartDesign Mon Nov 23 13:39:18 2026
 -- Version: v11.9 SP6 11.9.6.7
 ----------------------------------------------------------------------
 
@@ -18,17 +18,19 @@ entity Data_Saving is
     -- Port list
     port(
         -- Inputs
-        SW_EN         : in  std_logic;
-        ch_0_new_data : in  std_logic;
-        clk           : in  std_logic;
-        exp_SC_packet : in  std_logic_vector(63 downto 0);
-        fmc_clk       : in  std_logic;
-        fmc_noe       : in  std_logic;
-        reset         : in  std_logic;
-        sync          : in  std_logic;
+        FIFO_CLEAR      : in  std_logic;
+        SW_EN           : in  std_logic;
+        ch_0_new_data   : in  std_logic;
+        clk             : in  std_logic;
+        exp_SC_packet   : in  std_logic_vector(63 downto 0);
+        fmc_clk         : in  std_logic;
+        fmc_noe         : in  std_logic;
+        reset           : in  std_logic;
+        science_drained : in  std_logic;
+        sync            : in  std_logic;
         -- Outputs
-        fmc_da        : out std_logic_vector(7 downto 0);
-        uC_interrupt  : out std_logic
+        fmc_da          : out std_logic_vector(7 downto 0);
+        uC_interrupt    : out std_logic
         );
 end Data_Saving;
 ----------------------------------------------------------------------
@@ -68,21 +70,34 @@ component Interrupt_Generator
         uC_interrupt : out std_logic
         );
 end component;
+-- OR2
+component OR2
+    -- Port list
+    port(
+        -- Inputs
+        A : in  std_logic;
+        B : in  std_logic;
+        -- Outputs
+        Y : out std_logic
+        );
+end component;
 -- Packet_Saver
 component Packet_Saver
     -- Port list
     port(
         -- Inputs
-        afull         : in  std_logic;
-        ch_0_new_data : in  std_logic;
-        ch_0_packet   : in  std_logic_vector(63 downto 0);
-        clk           : in  std_logic;
-        en            : in  std_logic;
-        reset         : in  std_logic;
-        sync          : in  std_logic;
+        afull           : in  std_logic;
+        ch_0_new_data   : in  std_logic;
+        ch_0_packet     : in  std_logic_vector(63 downto 0);
+        clk             : in  std_logic;
+        en              : in  std_logic;
+        fifo_full       : in  std_logic;
+        reset           : in  std_logic;
+        science_drained : in  std_logic;
+        sync            : in  std_logic;
         -- Outputs
-        data_out      : out std_logic_vector(31 downto 0);
-        we            : out std_logic
+        data_out        : out std_logic_vector(31 downto 0);
+        we              : out std_logic
         );
 end component;
 ----------------------------------------------------------------------
@@ -90,6 +105,8 @@ end component;
 ----------------------------------------------------------------------
 signal fmc_da_net_0              : std_logic_vector(7 downto 0);
 signal FPGA_Buffer_0_afull       : std_logic;
+signal FPGA_Buffer_0_full        : std_logic;
+signal OR2_0_Y                   : std_logic;
 signal Packet_Saver_0_data_out_1 : std_logic_vector(31 downto 0);
 signal Packet_Saver_0_we         : std_logic;
 signal uC_interrupt_net_0        : std_logic;
@@ -115,10 +132,10 @@ FPGA_Buffer_0 : FPGA_Buffer
         re       => fmc_noe,
         w_clk    => clk,
         r_clk    => fmc_clk,
-        reset    => reset,
+        reset    => OR2_0_Y,
         data_in  => Packet_Saver_0_data_out_1,
         -- Outputs
-        full     => OPEN,
+        full     => FPGA_Buffer_0_full,
         empty    => OPEN,
         afull    => FPGA_Buffer_0_afull,
         data_out => fmc_da_net_0 
@@ -128,25 +145,36 @@ Interrupt_Generator_0 : Interrupt_Generator
     port map( 
         -- Inputs
         clk          => clk,
-        reset        => reset,
+        reset        => OR2_0_Y,
         afull        => FPGA_Buffer_0_afull,
         -- Outputs
         uC_interrupt => uC_interrupt_net_0 
+        );
+-- OR2_0
+OR2_0 : OR2
+    port map( 
+        -- Inputs
+        A => reset,
+        B => FIFO_CLEAR,
+        -- Outputs
+        Y => OR2_0_Y 
         );
 -- Packet_Saver_0
 Packet_Saver_0 : Packet_Saver
     port map( 
         -- Inputs
-        clk           => clk,
-        reset         => reset,
-        en            => SW_EN,
-        sync          => sync,
-        afull         => FPGA_Buffer_0_afull,
-        ch_0_packet   => exp_SC_packet,
-        ch_0_new_data => ch_0_new_data,
+        clk             => clk,
+        reset           => OR2_0_Y,
+        en              => SW_EN,
+        sync            => sync,
+        afull           => FPGA_Buffer_0_afull,
+        ch_0_new_data   => ch_0_new_data,
+        science_drained => science_drained,
+        fifo_full       => FPGA_Buffer_0_full,
+        ch_0_packet     => exp_SC_packet,
         -- Outputs
-        data_out      => Packet_Saver_0_data_out_1,
-        we            => Packet_Saver_0_we 
+        we              => Packet_Saver_0_we,
+        data_out        => Packet_Saver_0_data_out_1 
         );
 
 end RTL;

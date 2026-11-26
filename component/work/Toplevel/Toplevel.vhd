@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Created by SmartDesign Fri Oct 23 14:44:45 2026
+-- Created by SmartDesign Wed Nov 25 16:19:50 2026
 -- Version: v11.9 SP6 11.9.6.7
 ----------------------------------------------------------------------
 
@@ -109,17 +109,19 @@ component Data_Saving
     -- Port list
     port(
         -- Inputs
-        SW_EN         : in  std_logic;
-        ch_0_new_data : in  std_logic;
-        clk           : in  std_logic;
-        exp_SC_packet : in  std_logic_vector(63 downto 0);
-        fmc_clk       : in  std_logic;
-        fmc_noe       : in  std_logic;
-        reset         : in  std_logic;
-        sync          : in  std_logic;
+        FIFO_CLEAR      : in  std_logic;
+        SW_EN           : in  std_logic;
+        ch_0_new_data   : in  std_logic;
+        clk             : in  std_logic;
+        exp_SC_packet   : in  std_logic_vector(63 downto 0);
+        fmc_clk         : in  std_logic;
+        fmc_noe         : in  std_logic;
+        reset           : in  std_logic;
+        science_drained : in  std_logic;
+        sync            : in  std_logic;
         -- Outputs
-        fmc_da        : out std_logic_vector(7 downto 0);
-        uC_interrupt  : out std_logic
+        fmc_da          : out std_logic_vector(7 downto 0);
+        uC_interrupt    : out std_logic
         );
 end component;
 -- Dummy_Pins
@@ -161,6 +163,7 @@ component General_Controller
         reset                 : in  std_logic;
         sc_data               : in  std_logic_vector(63 downto 0);
         sc_new                : in  std_logic;
+        sw_end                : in  std_logic;
         swt_rdata0            : in  std_logic_vector(15 downto 0);
         swt_rdata1            : in  std_logic_vector(15 downto 0);
         timestamp_packet      : in  std_logic_vector(55 downto 0);
@@ -171,6 +174,7 @@ component General_Controller
         Bias_enabled          : out std_logic;
         C_bias_V0             : out std_logic_vector(15 downto 0);
         C_bias_V1             : out std_logic_vector(15 downto 0);
+        FIFO_CLEAR            : out std_logic;
         Sweep_enabled         : out std_logic;
         cb_points_per_step    : out std_logic_vector(15 downto 0);
         cb_sample_skip        : out std_logic_vector(15 downto 0);
@@ -179,6 +183,7 @@ component General_Controller
         led1                  : out std_logic;
         led2                  : out std_logic;
         swt_nof_steps         : out std_logic_vector(7 downto 0);
+        swt_nof_sweeps        : out std_logic_vector(15 downto 0);
         swt_points_per_step   : out std_logic_vector(15 downto 0);
         swt_raddr             : out std_logic_vector(7 downto 0);
         swt_ren               : out std_logic;
@@ -209,6 +214,7 @@ component Science
         CB_skipped_samples      : in  std_logic_vector(15 downto 0);
         C_bias_V0               : in  std_logic_vector(15 downto 0);
         C_bias_V1               : in  std_logic_vector(15 downto 0);
+        N_SWEEPS                : in  std_logic_vector(15 downto 0);
         RData0                  : in  std_logic_vector(15 downto 0);
         RData1                  : in  std_logic_vector(15 downto 0);
         Sweep_Samples           : in  std_logic_vector(15 downto 0);
@@ -238,6 +244,7 @@ component Science
         LDSDI                   : out std_logic;
         RADDR                   : out std_logic_vector(7 downto 0);
         REN                     : out std_logic;
+        SCIENCE_DRAINED         : out std_logic;
         SC_packet               : out std_logic_vector(63 downto 0);
         SW_EN                   : out std_logic;
         SW_END                  : out std_logic;
@@ -388,8 +395,10 @@ signal General_Controller_0_cb_points_per_step    : std_logic_vector(15 downto 0
 signal General_Controller_0_cb_sample_skip        : std_logic_vector(15 downto 0);
 signal General_Controller_0_cb_samples_per_point  : std_logic_vector(15 downto 0);
 signal General_Controller_0_cb_samples_per_step   : std_logic_vector(15 downto 0);
+signal General_Controller_0_FIFO_CLEAR            : std_logic;
 signal General_Controller_0_Sweep_enabled         : std_logic;
 signal General_Controller_0_swt_nof_steps         : std_logic_vector(7 downto 0);
+signal General_Controller_0_swt_nof_sweeps_0      : std_logic_vector(15 downto 0);
 signal General_Controller_0_swt_points_per_step   : std_logic_vector(15 downto 0);
 signal General_Controller_0_swt_raddr             : std_logic_vector(7 downto 0);
 signal General_Controller_0_swt_ren               : std_logic;
@@ -418,7 +427,9 @@ signal Science_0_new_SC_packet                    : std_logic;
 signal Science_0_RADDR                            : std_logic_vector(7 downto 0);
 signal Science_0_REN                              : std_logic;
 signal Science_0_SC_packet                        : std_logic_vector(63 downto 0);
+signal Science_0_SCIENCE_DRAINED                  : std_logic;
 signal Science_0_SW_EN                            : std_logic;
+signal Science_0_SW_END                           : std_logic;
 signal Sensors_0_acc_temp                         : std_logic_vector(7 downto 0);
 signal Sensors_0_acc_time                         : std_logic_vector(23 downto 0);
 signal Sensors_0_acc_x                            : std_logic_vector(11 downto 0);
@@ -665,17 +676,19 @@ Data_Hub_Packets_0 : Data_Hub_Packets
 Data_Saving_0 : Data_Saving
     port map( 
         -- Inputs
-        clk           => CLKINT_0_Y_1,
-        reset         => CLKINT_1_Y,
-        ch_0_new_data => Science_0_new_SC_packet,
-        sync          => CU_SYNC,
-        fmc_noe       => FMC_NOE,
-        fmc_clk       => CLKINT_2_Y,
-        SW_EN         => Science_0_SW_EN,
-        exp_SC_packet => Science_0_SC_packet,
+        clk             => CLKINT_0_Y_1,
+        reset           => CLKINT_1_Y,
+        ch_0_new_data   => Science_0_new_SC_packet,
+        sync            => CU_SYNC,
+        fmc_noe         => FMC_NOE,
+        fmc_clk         => CLKINT_2_Y,
+        SW_EN           => Science_0_SW_EN,
+        science_drained => Science_0_SCIENCE_DRAINED,
+        exp_SC_packet   => Science_0_SC_packet,
+        FIFO_CLEAR      => General_Controller_0_FIFO_CLEAR,
         -- Outputs
-        uC_interrupt  => FPGA_BUF_INT_net_0,
-        fmc_da        => FMC_DA_0 
+        uC_interrupt    => FPGA_BUF_INT_net_0,
+        fmc_da          => FMC_DA_0 
         );
 -- Dummy_Pins_0
 Dummy_Pins_0 : Dummy_Pins
@@ -719,6 +732,7 @@ General_Controller_0 : General_Controller
         timestamp_packet      => Timekeeper_0_timestamp_packet,
         sc_new                => Science_0_new_SC_packet,
         sc_data               => Science_0_SC_packet,
+        sw_end                => Science_0_SW_END,
         -- Outputs
         swt_wdata             => General_Controller_0_swt_wdata,
         swt_waddr             => General_Controller_0_swt_waddr,
@@ -735,6 +749,8 @@ General_Controller_0 : General_Controller
         C_bias_V1             => General_Controller_0_C_bias_V1,
         Bias_enabled          => General_Controller_0_Bias_enabled,
         Sweep_enabled         => General_Controller_0_Sweep_enabled,
+        FIFO_CLEAR            => General_Controller_0_FIFO_CLEAR,
+        swt_nof_sweeps        => General_Controller_0_swt_nof_sweeps_0,
         swt_nof_steps         => General_Controller_0_swt_nof_steps,
         swt_samples_per_step  => General_Controller_0_swt_samples_per_step,
         swt_samples_per_point => General_Controller_0_swt_samples_per_point,
@@ -772,6 +788,7 @@ Science_0 : Science
         CB_samples_per_point    => General_Controller_0_cb_samples_per_point,
         CB_points_per_step      => General_Controller_0_cb_points_per_step,
         CB_skipped_samples      => General_Controller_0_cb_sample_skip,
+        N_SWEEPS                => General_Controller_0_swt_nof_sweeps_0,
         -- Outputs
         ACS                     => ACS_net_0,
         ACLK                    => ACLK_net_0,
@@ -788,10 +805,11 @@ Science_0 : Science
         ARST                    => ARST_net_0,
         REN                     => Science_0_REN,
         new_SC_packet           => Science_0_new_SC_packet,
-        SW_END                  => OPEN,
+        SW_END                  => Science_0_SW_END,
         SW_EN                   => Science_0_SW_EN,
         RADDR                   => Science_0_RADDR,
-        SC_packet               => Science_0_SC_packet 
+        SC_packet               => Science_0_SC_packet,
+        SCIENCE_DRAINED         => Science_0_SCIENCE_DRAINED 
         );
 -- Sensors_0
 Sensors_0 : Sensors

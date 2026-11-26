@@ -46,8 +46,7 @@ begin
     --state_out <= sdi_int & DAC(2 downto 0);
     LDSDI <= sdi_int;
 
-    DAC <=  DACA when ADR = "00" else
-            DACB when ADR = "01";
+    DAC <=  DACA when ADR = "00" else DACB;
 --------------------------
 -- state machine to set out 
 --------------------------

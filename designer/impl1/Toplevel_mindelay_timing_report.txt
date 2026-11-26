@@ -1,0 +1,1655 @@
+Timing Report Min Delay Analysis
+
+SmartTime Version v11.9 SP6
+Microsemi Corporation - Microsemi Libero Software Release v11.9 SP6 (Version 11.9.6.7)
+Date: Thu Nov 26 15:21:10 2026
+
+
+Design: Toplevel
+Family: ProASIC3
+Die: A3P250
+Package: 100 VQFP
+Temperature Range: 0 - 70 C
+Voltage Range: 1.425 - 1.575 V
+Speed Grade: STD
+Design State: Post-Layout
+Data source: Silicon verified
+Min Operating Conditions: BEST - 1.575 V - 0 C
+Max Operating Conditions: WORST - 1.425 V - 70 C
+Using Enhanced Min Delay Analysis
+Scenario for Timing Analysis: Primary
+
+
+-----------------------------------------------------
+SUMMARY
+
+Clock Domain:               Toplevel|CLOCK
+Required Period (ns):       31.250
+Required Frequency (MHz):   32.000
+External Hold (ns):         0.895
+Min Clock-To-Out (ns):      4.716
+
+Clock Domain:               Toplevel|FMC_CLK
+Required Period (ns):       27.778
+Required Frequency (MHz):   36.000
+External Hold (ns):         0.200
+Min Clock-To-Out (ns):      4.875
+
+Clock Domain:               CLK_800KHZ
+Required Period (ns):       1250.000
+Required Frequency (MHz):   0.800
+External Hold (ns):         1.934
+Min Clock-To-Out (ns):      4.615
+
+Clock Domain:               Timing_0/f_time[1]:Q
+Required Period (ns):       125.000
+Required Frequency (MHz):   8.000
+External Hold (ns):         N/A
+Min Clock-To-Out (ns):      N/A
+
+Clock Domain:               Timing_0/f_time[2]:Q
+Required Period (ns):       250.000
+Required Frequency (MHz):   4.000
+External Hold (ns):         N/A
+Min Clock-To-Out (ns):      N/A
+
+                            Input to Output
+Min Delay (ns):             N/A
+
+END SUMMARY
+-----------------------------------------------------
+
+Clock Domain Toplevel|CLOCK
+
+SET Register to Register
+
+Path 1
+  From:                  General_Controller_0/swt_req_wdata[2]:CLK
+  To:                    General_Controller_0/swt_wdata_i[2]:D
+  Delay (ns):            0.322
+  Slack (ns):            0.217
+  Arrival (ns):          1.892
+  Required (ns):         1.675
+  Hold (ns):             0.000
+
+Path 2
+  From:                  General_Controller_0/swt_req_wdata[13]:CLK
+  To:                    General_Controller_0/swt_wdata_i[13]:D
+  Delay (ns):            0.322
+  Slack (ns):            0.217
+  Arrival (ns):          1.892
+  Required (ns):         1.675
+  Hold (ns):             0.000
+
+Path 3
+  From:                  General_Controller_0/swt_req_wdata[9]:CLK
+  To:                    General_Controller_0/swt_wdata_i[9]:D
+  Delay (ns):            0.322
+  Slack (ns):            0.217
+  Arrival (ns):          1.892
+  Required (ns):         1.675
+  Hold (ns):             0.000
+
+Path 4
+  From:                  General_Controller_0/swt_req_wdata[14]:CLK
+  To:                    General_Controller_0/swt_wdata_i[14]:D
+  Delay (ns):            0.322
+  Slack (ns):            0.217
+  Arrival (ns):          1.892
+  Required (ns):         1.675
+  Hold (ns):             0.000
+
+Path 5
+  From:                  General_Controller_0/swt_req_wdata[3]:CLK
+  To:                    General_Controller_0/swt_wdata_i[3]:D
+  Delay (ns):            0.322
+  Slack (ns):            0.217
+  Arrival (ns):          1.892
+  Required (ns):         1.675
+  Hold (ns):             0.000
+
+
+Expanded Path 1
+  From: General_Controller_0/swt_req_wdata[2]:CLK
+  To: General_Controller_0/swt_wdata_i[2]:D
+  data arrival time                              1.892
+  data required time                         -   1.675
+  slack                                          0.217
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|CLOCK
+               +     0.000          Clock source
+  0.000                        CLOCK (r)
+               +     0.000          net: CLOCK
+  0.000                        CLOCK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  0.314                        CLOCK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        CLOCK_pad/U0/U1:Y (r)
+               +     0.666          net: CLOCK_c
+  0.995                        CLKINT_0:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.255                        CLKINT_0:Y (r)
+               +     0.315          net: CLKINT_0_Y_1
+  1.570                        General_Controller_0/swt_req_wdata[2]:CLK (r)
+               +     0.202          cell: ADLIB:DFN1E1C1
+  1.772                        General_Controller_0/swt_req_wdata[2]:Q (r)
+               +     0.120          net: General_Controller_0/swt_req_wdata[2]
+  1.892                        General_Controller_0/swt_wdata_i[2]:D (r)
+                                    
+  1.892                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        Toplevel|CLOCK
+               +     0.000          Clock source
+  0.000                        CLOCK (r)
+               +     0.000          net: CLOCK
+  0.000                        CLOCK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  0.314                        CLOCK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        CLOCK_pad/U0/U1:Y (r)
+               +     0.666          net: CLOCK_c
+  0.995                        CLKINT_0:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.255                        CLKINT_0:Y (r)
+               +     0.420          net: CLKINT_0_Y_1
+  1.675                        General_Controller_0/swt_wdata_i[2]:CLK (r)
+               +     0.000          Library hold time: ADLIB:DFN1E1C1
+  1.675                        General_Controller_0/swt_wdata_i[2]:D
+                                    
+  1.675                        data required time
+
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+Path 1
+  From:                  ABSY
+  To:                    Science_0/ADC_READ_0/state[3]:D
+  Delay (ns):            1.068
+  Slack (ns):
+  Arrival (ns):          1.068
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.895
+
+Path 2
+  From:                  ABSY
+  To:                    Science_0/ADC_READ_0/state[2]:D
+  Delay (ns):            1.284
+  Slack (ns):
+  Arrival (ns):          1.284
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.662
+
+Path 3
+  From:                  AB
+  To:                    Science_0/ADC_READ_0/data_b[0]:D
+  Delay (ns):            1.393
+  Slack (ns):
+  Arrival (ns):          1.393
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.573
+
+Path 4
+  From:                  RESET
+  To:                    Sensors_0/Accelerometer_0/LSM303AGR_I2C_Interface_0/prev_state[3]:D
+  Delay (ns):            1.432
+  Slack (ns):
+  Arrival (ns):          1.432
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.507
+
+Path 5
+  From:                  RESET
+  To:                    Science_0/SWEEP_ROMEO_0/N_SAMPLES[1]:E
+  Delay (ns):            1.458
+  Slack (ns):
+  Arrival (ns):          1.458
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.507
+
+
+Expanded Path 1
+  From: ABSY
+  To: Science_0/ADC_READ_0/state[3]:D
+  data arrival time                              1.068
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        ABSY (f)
+               +     0.000          net: ABSY
+  0.000                        ABSY_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_IN
+  0.218                        ABSY_pad/U0/U0:Y (f)
+               +     0.000          net: ABSY_pad/U0/NET1
+  0.218                        ABSY_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOIN_IB
+  0.232                        ABSY_pad/U0/U1:Y (f)
+               +     0.598          net: ABSY_c
+  0.830                        Science_0/ADC_READ_0/state_RNO[3]:A (f)
+               +     0.124          cell: ADLIB:AO1
+  0.954                        Science_0/ADC_READ_0/state_RNO[3]:Y (f)
+               +     0.114          net: Science_0/ADC_READ_0/state_ns[2]
+  1.068                        Science_0/ADC_READ_0/state[3]:D (f)
+                                    
+  1.068                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|CLOCK
+               +     0.000          Clock source
+  N/C                          CLOCK (r)
+               +     0.000          net: CLOCK
+  N/C                          CLOCK_pad/U0/U0:PAD (r)
+               +     0.394          cell: ADLIB:IOPAD_IN
+  N/C                          CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  N/C                          CLOCK_pad/U0/U1:YIN (r)
+               +     0.019          cell: ADLIB:IOIN_IB
+  N/C                          CLOCK_pad/U0/U1:Y (r)
+               +     0.836          net: CLOCK_c
+  N/C                          CLKINT_0:A (r)
+               +     0.327          cell: ADLIB:CLKINT
+  N/C                          CLKINT_0:Y (r)
+               +     0.387          net: CLKINT_0_Y_1
+  N/C                          Science_0/ADC_READ_0/state[3]:CLK (r)
+               +     0.000          Library hold time: ADLIB:DFN1C1
+  N/C                          Science_0/ADC_READ_0/state[3]:D
+
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From:                  UART_0/tx:CLK
+  To:                    UC_UART_RX
+  Delay (ns):            3.169
+  Slack (ns):
+  Arrival (ns):          4.716
+  Required (ns):
+  Clock to Out (ns):     4.716
+
+Path 2
+  From:                  Data_Saving_0/Interrupt_Generator_0/uC_interrupt:CLK
+  To:                    FPGA_BUF_INT
+  Delay (ns):            3.342
+  Slack (ns):
+  Arrival (ns):          4.884
+  Required (ns):
+  Clock to Out (ns):     4.884
+
+Path 3
+  From:                  Science_0/SET_LP_GAIN_0/L1WR:CLK
+  To:                    L1WR
+  Delay (ns):            3.368
+  Slack (ns):
+  Arrival (ns):          4.906
+  Required (ns):
+  Clock to Out (ns):     4.906
+
+Path 4
+  From:                  Science_0/ADC_READ_0/ACLK:CLK
+  To:                    ACLK
+  Delay (ns):            3.293
+  Slack (ns):
+  Arrival (ns):          4.909
+  Required (ns):
+  Clock to Out (ns):     4.909
+
+Path 5
+  From:                  Science_0/SET_LP_GAIN_0/LA1:CLK
+  To:                    LA1
+  Delay (ns):            3.427
+  Slack (ns):
+  Arrival (ns):          4.915
+  Required (ns):
+  Clock to Out (ns):     4.915
+
+
+Expanded Path 1
+  From: UART_0/tx:CLK
+  To: UC_UART_RX
+  data arrival time                              4.716
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|CLOCK
+               +     0.000          Clock source
+  0.000                        CLOCK (r)
+               +     0.000          net: CLOCK
+  0.000                        CLOCK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  0.314                        CLOCK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        CLOCK_pad/U0/U1:Y (r)
+               +     0.666          net: CLOCK_c
+  0.995                        CLKINT_0:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.255                        CLKINT_0:Y (r)
+               +     0.292          net: CLKINT_0_Y_1
+  1.547                        UART_0/tx:CLK (r)
+               +     0.202          cell: ADLIB:DFN1P1
+  1.749                        UART_0/tx:Q (r)
+               +     0.119          net: UC_UART_RX_c
+  1.868                        UC_UART_RX_pad/U0/U1:D (r)
+               +     0.209          cell: ADLIB:IOTRI_OB_EB
+  2.077                        UC_UART_RX_pad/U0/U1:DOUT (r)
+               +     0.000          net: UC_UART_RX_pad/U0/NET1
+  2.077                        UC_UART_RX_pad/U0/U0:D (r)
+               +     2.639          cell: ADLIB:IOPAD_TRI
+  4.716                        UC_UART_RX_pad/U0/U0:PAD (r)
+               +     0.000          net: UC_UART_RX
+  4.716                        UC_UART_RX (r)
+                                    
+  4.716                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|CLOCK
+               +     0.000          Clock source
+  N/C                          CLOCK (r)
+                                    
+  N/C                          UC_UART_RX (r)
+
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+Path 1
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P_0:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[10]\\:CLR
+  Delay (ns):            0.356
+  Slack (ns):            0.335
+  Arrival (ns):          1.904
+  Required (ns):         1.569
+  Removal (ns):          0.000
+  Skew (ns):             -0.021
+
+Path 2
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P_0:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_6:CLR
+  Delay (ns):            0.356
+  Slack (ns):            0.335
+  Arrival (ns):          1.904
+  Required (ns):         1.569
+  Removal (ns):          0.000
+  Skew (ns):             -0.021
+
+Path 3
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_MEM_WADDR[6]\\:CLR
+  Delay (ns):            0.368
+  Slack (ns):            0.345
+  Arrival (ns):          1.916
+  Required (ns):         1.571
+  Removal (ns):          0.000
+  Skew (ns):             -0.023
+
+Path 4
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_MEM_WADDR[5]\\:CLR
+  Delay (ns):            0.368
+  Slack (ns):            0.345
+  Arrival (ns):          1.916
+  Required (ns):         1.571
+  Removal (ns):          0.000
+  Skew (ns):             -0.023
+
+Path 5
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[8]\\:CLR
+  Delay (ns):            0.368
+  Slack (ns):            0.345
+  Arrival (ns):          1.916
+  Required (ns):         1.571
+  Removal (ns):          0.000
+  Skew (ns):             -0.023
+
+
+Expanded Path 1
+  From: Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P_0:CLK
+  To: Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[10]\\:CLR
+  data arrival time                              1.904
+  data required time                         -   1.569
+  slack                                          0.335
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|CLOCK
+               +     0.000          Clock source
+  0.000                        CLOCK (r)
+               +     0.000          net: CLOCK
+  0.000                        CLOCK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  0.314                        CLOCK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        CLOCK_pad/U0/U1:Y (r)
+               +     0.666          net: CLOCK_c
+  0.995                        CLKINT_0:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.255                        CLKINT_0:Y (r)
+               +     0.293          net: CLKINT_0_Y_1
+  1.548                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P_0:CLK (r)
+               +     0.202          cell: ADLIB:DFN1C0
+  1.750                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_WRITE_RESET_P_0:Q (r)
+               +     0.154          net: Data_Saving_0/FPGA_Buffer_0/WRITE_RESET_P_0
+  1.904                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[10]\\:CLR (r)
+                                    
+  1.904                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        Toplevel|CLOCK
+               +     0.000          Clock source
+  0.000                        CLOCK (r)
+               +     0.000          net: CLOCK
+  0.000                        CLOCK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  0.314                        CLOCK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        CLOCK_pad/U0/U1:Y (r)
+               +     0.666          net: CLOCK_c
+  0.995                        CLKINT_0:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.255                        CLKINT_0:Y (r)
+               +     0.314          net: CLKINT_0_Y_1
+  1.569                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[10]\\:CLK (r)
+               +     0.000          Library removal time: ADLIB:DFN1C0
+  1.569                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRYSYNC[10]\\:CLR
+                                    
+  1.569                        data required time
+
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+Path 1
+  From:                  RESET
+  To:                    SweepTable_0/SweepTable_R0C0:RESET
+  Delay (ns):            1.560
+  Slack (ns):
+  Arrival (ns):          1.560
+  Required (ns):
+  Removal (ns):          0.167
+  External Removal (ns): 0.729
+
+Path 2
+  From:                  RESET
+  To:                    SweepTable_1/SweepTable_R0C0:RESET
+  Delay (ns):            1.555
+  Slack (ns):
+  Arrival (ns):          1.555
+  Required (ns):
+  Removal (ns):          0.167
+  External Removal (ns): 0.710
+
+Path 3
+  From:                  RESET
+  To:                    UART_0/rx_clk_count[26]:CLR
+  Delay (ns):            1.485
+  Slack (ns):
+  Arrival (ns):          1.485
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 0.563
+
+Path 4
+  From:                  RESET
+  To:                    General_Controller_0/swt_req_wdata[12]:CLR
+  Delay (ns):            1.485
+  Slack (ns):
+  Arrival (ns):          1.485
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 0.563
+
+Path 5
+  From:                  RESET
+  To:                    UART_0/rx_clk_count[23]:CLR
+  Delay (ns):            1.485
+  Slack (ns):
+  Arrival (ns):          1.485
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 0.563
+
+
+Expanded Path 1
+  From: RESET
+  To: SweepTable_0/SweepTable_R0C0:RESET
+  data arrival time                              1.560
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        RESET (f)
+               +     0.000          net: RESET
+  0.000                        RESET_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_IN
+  0.218                        RESET_pad/U0/U0:Y (f)
+               +     0.000          net: RESET_pad/U0/NET1
+  0.218                        RESET_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOIN_IB
+  0.232                        RESET_pad/U0/U1:Y (f)
+               +     0.666          net: RESET_c
+  0.898                        CLKINT_1:A (f)
+               +     0.262          cell: ADLIB:CLKINT
+  1.160                        CLKINT_1:Y (f)
+               +     0.400          net: CLKINT_1_Y
+  1.560                        SweepTable_0/SweepTable_R0C0:RESET (f)
+                                    
+  1.560                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|CLOCK
+               +     0.000          Clock source
+  N/C                          CLOCK (r)
+               +     0.000          net: CLOCK
+  N/C                          CLOCK_pad/U0/U0:PAD (r)
+               +     0.394          cell: ADLIB:IOPAD_IN
+  N/C                          CLOCK_pad/U0/U0:Y (r)
+               +     0.000          net: CLOCK_pad/U0/NET1
+  N/C                          CLOCK_pad/U0/U1:YIN (r)
+               +     0.019          cell: ADLIB:IOIN_IB
+  N/C                          CLOCK_pad/U0/U1:Y (r)
+               +     0.836          net: CLOCK_c
+  N/C                          CLKINT_0:A (r)
+               +     0.327          cell: ADLIB:CLKINT
+  N/C                          CLKINT_0:Y (r)
+               +     0.546          net: CLKINT_0_Y_1
+  N/C                          SweepTable_0/SweepTable_R0C0:WCLK (r)
+               +     0.167          Library removal time: ADLIB:RAM512X18
+  N/C                          SweepTable_0/SweepTable_R0C0:RESET
+
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain Toplevel|FMC_CLK
+
+SET Register to Register
+
+Path 1
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_9:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[2]\\:D
+  Delay (ns):            0.324
+  Slack (ns):            0.303
+  Arrival (ns):          1.846
+  Required (ns):         1.543
+  Hold (ns):             0.000
+
+Path 2
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_20:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[3]\\:D
+  Delay (ns):            0.324
+  Slack (ns):            0.303
+  Arrival (ns):          1.846
+  Required (ns):         1.543
+  Hold (ns):             0.000
+
+Path 3
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_7:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[7]\\:D
+  Delay (ns):            0.324
+  Slack (ns):            0.305
+  Arrival (ns):          1.841
+  Required (ns):         1.536
+  Hold (ns):             0.000
+
+Path 4
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_4:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[4]\\:D
+  Delay (ns):            0.324
+  Slack (ns):            0.305
+  Arrival (ns):          1.848
+  Required (ns):         1.543
+  Hold (ns):             0.000
+
+Path 5
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_18:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[5]\\:D
+  Delay (ns):            0.324
+  Slack (ns):            0.306
+  Arrival (ns):          1.837
+  Required (ns):         1.531
+  Hold (ns):             0.000
+
+
+Expanded Path 1
+  From: Data_Saving_0/FPGA_Buffer_0/DFN1C0_9:CLK
+  To: Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[2]\\:D
+  data arrival time                              1.846
+  data required time                         -   1.543
+  slack                                          0.303
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|FMC_CLK
+               +     0.000          Clock source
+  0.000                        FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  0.000                        FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  0.314                        FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        FMC_CLK_pad/U0/U1:Y (r)
+               +     0.651          net: FMC_CLK_c
+  0.980                        CLKINT_2:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.240                        CLKINT_2:Y (r)
+               +     0.282          net: CLKINT_2_Y
+  1.522                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_9:CLK (r)
+               +     0.202          cell: ADLIB:DFN1C0
+  1.724                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_9:Q (r)
+               +     0.122          net: Data_Saving_0/FPGA_Buffer_0/DFN1C0_9_Q
+  1.846                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[2]\\:D (r)
+                                    
+  1.846                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        Toplevel|FMC_CLK
+               +     0.000          Clock source
+  0.000                        FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  0.000                        FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  0.314                        FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        FMC_CLK_pad/U0/U1:Y (r)
+               +     0.651          net: FMC_CLK_c
+  0.980                        CLKINT_2:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.240                        CLKINT_2:Y (r)
+               +     0.303          net: CLKINT_2_Y
+  1.543                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[2]\\:CLK (r)
+               +     0.000          Library hold time: ADLIB:DFN1C0
+  1.543                        Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[2]\\:D
+                                    
+  1.543                        data required time
+
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+Path 1
+  From:                  FMC_NOE
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_DVLDI:D
+  Delay (ns):            1.692
+  Slack (ns):
+  Arrival (ns):          1.692
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.200
+
+Path 2
+  From:                  FMC_NOE
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_MEM_RADDR[0]\\:D
+  Delay (ns):            1.811
+  Slack (ns):
+  Arrival (ns):          1.811
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.089
+
+Path 3
+  From:                  FMC_NOE
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\RAM4K9_QXI[1]\\:BLKB
+  Delay (ns):            1.957
+  Slack (ns):
+  Arrival (ns):          1.957
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.065
+
+Path 4
+  From:                  FMC_NOE
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\RAM4K9_QXI[3]\\:BLKB
+  Delay (ns):            1.971
+  Slack (ns):
+  Arrival (ns):          1.971
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    0.043
+
+Path 5
+  From:                  FMC_NOE
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\RAM4K9_QXI[5]\\:BLKB
+  Delay (ns):            2.082
+  Slack (ns):
+  Arrival (ns):          2.082
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    -0.068
+
+
+Expanded Path 1
+  From: FMC_NOE
+  To: Data_Saving_0/FPGA_Buffer_0/DFN1C0_DVLDI:D
+  data arrival time                              1.692
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        FMC_NOE (f)
+               +     0.000          net: FMC_NOE
+  0.000                        FMC_NOE_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_IN
+  0.218                        FMC_NOE_pad/U0/U0:Y (f)
+               +     0.000          net: FMC_NOE_pad/U0/NET1
+  0.218                        FMC_NOE_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOIN_IB
+  0.232                        FMC_NOE_pad/U0/U1:Y (f)
+               +     0.873          net: FMC_NOE_c
+  1.105                        Data_Saving_0/FPGA_Buffer_0/AND2_MEMORYRE:B (f)
+               +     0.227          cell: ADLIB:AND2B
+  1.332                        Data_Saving_0/FPGA_Buffer_0/AND2_MEMORYRE:Y (r)
+               +     0.360          net: Data_Saving_0/FPGA_Buffer_0/MEMRENEG
+  1.692                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_DVLDI:D (r)
+                                    
+  1.692                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|FMC_CLK
+               +     0.000          Clock source
+  N/C                          FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  N/C                          FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.394          cell: ADLIB:IOPAD_IN
+  N/C                          FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  N/C                          FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.019          cell: ADLIB:IOIN_IB
+  N/C                          FMC_CLK_pad/U0/U1:Y (r)
+               +     0.817          net: FMC_CLK_c
+  N/C                          CLKINT_2:A (r)
+               +     0.327          cell: ADLIB:CLKINT
+  N/C                          CLKINT_2:Y (r)
+               +     0.335          net: CLKINT_2_Y
+  N/C                          Data_Saving_0/FPGA_Buffer_0/DFN1C0_DVLDI:CLK (r)
+               +     0.000          Library hold time: ADLIB:DFN1C0
+  N/C                          Data_Saving_0/FPGA_Buffer_0/DFN1C0_DVLDI:D
+
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From:                  Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[0]\\/U1:CLK
+  To:                    FMC_DA[0]
+  Delay (ns):            3.365
+  Slack (ns):
+  Arrival (ns):          4.875
+  Required (ns):
+  Clock to Out (ns):     4.875
+
+Path 2
+  From:                  Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[2]\\/U1:CLK
+  To:                    FMC_DA[2]
+  Delay (ns):            3.365
+  Slack (ns):
+  Arrival (ns):          4.882
+  Required (ns):
+  Clock to Out (ns):     4.882
+
+Path 3
+  From:                  Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[6]\\/U1:CLK
+  To:                    FMC_DA[6]
+  Delay (ns):            3.369
+  Slack (ns):
+  Arrival (ns):          4.899
+  Required (ns):
+  Clock to Out (ns):     4.899
+
+Path 4
+  From:                  Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[3]\\/U1:CLK
+  To:                    FMC_DA[3]
+  Delay (ns):            3.657
+  Slack (ns):
+  Arrival (ns):          5.184
+  Required (ns):
+  Clock to Out (ns):     5.184
+
+Path 5
+  From:                  Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[7]\\/U1:CLK
+  To:                    FMC_DA[7]
+  Delay (ns):            3.750
+  Slack (ns):
+  Arrival (ns):          5.280
+  Required (ns):
+  Clock to Out (ns):     5.280
+
+
+Expanded Path 1
+  From: Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[0]\\/U1:CLK
+  To: FMC_DA[0]
+  data arrival time                              4.875
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|FMC_CLK
+               +     0.000          Clock source
+  0.000                        FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  0.000                        FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  0.314                        FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        FMC_CLK_pad/U0/U1:Y (r)
+               +     0.651          net: FMC_CLK_c
+  0.980                        CLKINT_2:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.240                        CLKINT_2:Y (r)
+               +     0.270          net: CLKINT_2_Y
+  1.510                        Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[0]\\/U1:CLK (r)
+               +     0.202          cell: ADLIB:DFN1C0
+  1.712                        Data_Saving_0/FPGA_Buffer_0/\\DFN1E1C0_data_out[0]\\/U1:Q (r)
+               +     0.148          net: FMC_DA_c[0]
+  1.860                        FMC_DA_pad[0]/U0/U1:D (r)
+               +     0.227          cell: ADLIB:IOTRI_OB_EB
+  2.087                        FMC_DA_pad[0]/U0/U1:DOUT (r)
+               +     0.000          net: FMC_DA_pad[0]/U0/NET1
+  2.087                        FMC_DA_pad[0]/U0/U0:D (r)
+               +     2.788          cell: ADLIB:IOPAD_TRI
+  4.875                        FMC_DA_pad[0]/U0/U0:PAD (r)
+               +     0.000          net: FMC_DA[0]
+  4.875                        FMC_DA[0] (r)
+                                    
+  4.875                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|FMC_CLK
+               +     0.000          Clock source
+  N/C                          FMC_CLK (r)
+                                    
+  N/C                          FMC_DA[0] (r)
+
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+Path 1
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_15:CLR
+  Delay (ns):            0.348
+  Slack (ns):            0.323
+  Arrival (ns):          1.865
+  Required (ns):         1.542
+  Removal (ns):          0.000
+  Skew (ns):             -0.025
+
+Path 2
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_17:CLR
+  Delay (ns):            0.343
+  Slack (ns):            0.324
+  Arrival (ns):          1.860
+  Required (ns):         1.536
+  Removal (ns):          0.000
+  Skew (ns):             -0.019
+
+Path 3
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRY[7]\\:CLR
+  Delay (ns):            0.354
+  Slack (ns):            0.341
+  Arrival (ns):          1.876
+  Required (ns):         1.535
+  Removal (ns):          0.000
+  Skew (ns):             -0.013
+
+Path 4
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_WGRYSYNC[5]\\:CLR
+  Delay (ns):            0.350
+  Slack (ns):            0.341
+  Arrival (ns):          1.872
+  Required (ns):         1.531
+  Removal (ns):          0.000
+  Skew (ns):             -0.009
+
+Path 5
+  From:                  Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P:CLK
+  To:                    Data_Saving_0/FPGA_Buffer_0/\\DFN1C0_RGRY[10]\\:CLR
+  Delay (ns):            0.493
+  Slack (ns):            0.495
+  Arrival (ns):          2.015
+  Required (ns):         1.520
+  Removal (ns):          0.000
+  Skew (ns):             0.002
+
+
+Expanded Path 1
+  From: Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:CLK
+  To: Data_Saving_0/FPGA_Buffer_0/DFN1C0_15:CLR
+  data arrival time                              1.865
+  data required time                         -   1.542
+  slack                                          0.323
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        Toplevel|FMC_CLK
+               +     0.000          Clock source
+  0.000                        FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  0.000                        FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  0.314                        FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        FMC_CLK_pad/U0/U1:Y (r)
+               +     0.651          net: FMC_CLK_c
+  0.980                        CLKINT_2:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.240                        CLKINT_2:Y (r)
+               +     0.277          net: CLKINT_2_Y
+  1.517                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:CLK (r)
+               +     0.202          cell: ADLIB:DFN1C0
+  1.719                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:Q (r)
+               +     0.146          net: Data_Saving_0/FPGA_Buffer_0/READ_RESET_P_0
+  1.865                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_15:CLR (r)
+                                    
+  1.865                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        Toplevel|FMC_CLK
+               +     0.000          Clock source
+  0.000                        FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  0.000                        FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.314          cell: ADLIB:IOPAD_IN
+  0.314                        FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  0.314                        FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.015          cell: ADLIB:IOIN_IB
+  0.329                        FMC_CLK_pad/U0/U1:Y (r)
+               +     0.651          net: FMC_CLK_c
+  0.980                        CLKINT_2:A (r)
+               +     0.260          cell: ADLIB:CLKINT
+  1.240                        CLKINT_2:Y (r)
+               +     0.302          net: CLKINT_2_Y
+  1.542                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_15:CLK (r)
+               +     0.000          Library removal time: ADLIB:DFN1C0
+  1.542                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_15:CLR
+                                    
+  1.542                        data required time
+
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+Path 1
+  From:                  RESET
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_2:CLR
+  Delay (ns):            2.719
+  Slack (ns):
+  Arrival (ns):          2.719
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): -0.820
+
+Path 2
+  From:                  RESET
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P:CLR
+  Delay (ns):            2.725
+  Slack (ns):
+  Arrival (ns):          2.725
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): -0.820
+
+Path 3
+  From:                  RESET
+  To:                    Data_Saving_0/FPGA_Buffer_0/DFN1C0_READ_RESET_P_0:CLR
+  Delay (ns):            2.719
+  Slack (ns):
+  Arrival (ns):          2.719
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): -0.820
+
+
+Expanded Path 1
+  From: RESET
+  To: Data_Saving_0/FPGA_Buffer_0/DFN1C0_2:CLR
+  data arrival time                              2.719
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        RESET (f)
+               +     0.000          net: RESET
+  0.000                        RESET_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_IN
+  0.218                        RESET_pad/U0/U0:Y (f)
+               +     0.000          net: RESET_pad/U0/NET1
+  0.218                        RESET_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOIN_IB
+  0.232                        RESET_pad/U0/U1:Y (f)
+               +     0.666          net: RESET_c
+  0.898                        CLKINT_1:A (f)
+               +     0.262          cell: ADLIB:CLKINT
+  1.160                        CLKINT_1:Y (f)
+               +     0.291          net: CLKINT_1_Y
+  1.451                        Data_Saving_0/OR2_0:A (f)
+               +     0.173          cell: ADLIB:NAND2B
+  1.624                        Data_Saving_0/OR2_0:Y (f)
+               +     0.542          net: Data_Saving_0/OR2_0
+  2.166                        Data_Saving_0/OR2_0_RNI06B8:A (f)
+               +     0.262          cell: ADLIB:CLKINT
+  2.428                        Data_Saving_0/OR2_0_RNI06B8:Y (f)
+               +     0.291          net: Data_Saving_0/OR2_0_Y
+  2.719                        Data_Saving_0/FPGA_Buffer_0/DFN1C0_2:CLR (f)
+                                    
+  2.719                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          Toplevel|FMC_CLK
+               +     0.000          Clock source
+  N/C                          FMC_CLK (r)
+               +     0.000          net: FMC_CLK
+  N/C                          FMC_CLK_pad/U0/U0:PAD (r)
+               +     0.394          cell: ADLIB:IOPAD_IN
+  N/C                          FMC_CLK_pad/U0/U0:Y (r)
+               +     0.000          net: FMC_CLK_pad/U0/NET1
+  N/C                          FMC_CLK_pad/U0/U1:YIN (r)
+               +     0.019          cell: ADLIB:IOIN_IB
+  N/C                          FMC_CLK_pad/U0/U1:Y (r)
+               +     0.817          net: FMC_CLK_c
+  N/C                          CLKINT_2:A (r)
+               +     0.327          cell: ADLIB:CLKINT
+  N/C                          CLKINT_2:Y (r)
+               +     0.342          net: CLKINT_2_Y
+  N/C                          Data_Saving_0/FPGA_Buffer_0/DFN1C0_2:CLK (r)
+               +     0.000          Library removal time: ADLIB:DFN1C0
+  N/C                          Data_Saving_0/FPGA_Buffer_0/DFN1C0_2:CLR
+
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain CLK_800KHZ
+
+SET Register to Register
+
+Path 1
+  From:                  Sensors_0/Accelerometer_0/I2C_Master_0/state[7]:CLK
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt[3]:D
+  Delay (ns):            0.531
+  Slack (ns):            0.512
+  Arrival (ns):          3.014
+  Required (ns):         2.502
+  Hold (ns):             0.000
+
+Path 2
+  From:                  Sensors_0/Accelerometer_0/I2C_Master_0/state[0]:CLK
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/s_ack_error:E
+  Delay (ns):            0.632
+  Slack (ns):            0.612
+  Arrival (ns):          3.116
+  Required (ns):         2.504
+  Hold (ns):             0.000
+
+Path 3
+  From:                  Sensors_0/Gyro_0/I2C_Master_0/state[3]:CLK
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/state[3]:D
+  Delay (ns):            0.626
+  Slack (ns):            0.626
+  Arrival (ns):          3.099
+  Required (ns):         2.473
+  Hold (ns):             0.000
+
+Path 4
+  From:                  Sensors_0/Gyro_0/I2C_Master_0/state[3]:CLK
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/data_out_rdy:E
+  Delay (ns):            0.644
+  Slack (ns):            0.627
+  Arrival (ns):          3.117
+  Required (ns):         2.490
+  Hold (ns):             0.000
+
+Path 5
+  From:                  Sensors_0/Gyro_0/I2C_Master_0/sda_cl:CLK
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/sda_cl:D
+  Delay (ns):            0.627
+  Slack (ns):            0.627
+  Arrival (ns):          3.108
+  Required (ns):         2.481
+  Hold (ns):             0.000
+
+
+Expanded Path 1
+  From: Sensors_0/Accelerometer_0/I2C_Master_0/state[7]:CLK
+  To: Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt[3]:D
+  data arrival time                              3.014
+  data required time                         -   2.502
+  slack                                          0.512
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        CLK_800KHZ
+               +     0.000          Clock source
+  0.000                        Timing_0/clk_800kHz_i:Q (f)
+               +     1.797          Clock generation
+  1.797
+               +     0.137          net: Timing_0/clk_800kHz_i_i
+  1.934                        Timing_0/clk_800kHz_i_RNIBEP9:A (f)
+               +     0.260          cell: ADLIB:CLKINT
+  2.194                        Timing_0/clk_800kHz_i_RNIBEP9:Y (f)
+               +     0.289          net: Timing_0_clk_800kHz
+  2.483                        Sensors_0/Accelerometer_0/I2C_Master_0/state[7]:CLK (f)
+               +     0.183          cell: ADLIB:DFN0C1
+  2.666                        Sensors_0/Accelerometer_0/I2C_Master_0/state[7]:Q (r)
+               +     0.116          net: Sensors_0/Accelerometer_0/I2C_Master_0/state[7]
+  2.782                        Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt_RNO[3]:C (r)
+               +     0.118          cell: ADLIB:XA1C
+  2.900                        Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt_RNO[3]:Y (f)
+               +     0.114          net: Sensors_0/Accelerometer_0/I2C_Master_0/N_501
+  3.014                        Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt[3]:D (f)
+                                    
+  3.014                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  0.000                        CLK_800KHZ
+               +     0.000          Clock source
+  0.000                        Timing_0/clk_800kHz_i:Q (f)
+               +     1.797          Clock generation
+  1.797
+               +     0.137          net: Timing_0/clk_800kHz_i_i
+  1.934                        Timing_0/clk_800kHz_i_RNIBEP9:A (f)
+               +     0.260          cell: ADLIB:CLKINT
+  2.194                        Timing_0/clk_800kHz_i_RNIBEP9:Y (f)
+               +     0.308          net: Timing_0_clk_800kHz
+  2.502                        Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt[3]:CLK (f)
+               +     0.000          Library hold time: ADLIB:DFN0E1C1
+  2.502                        Sensors_0/Accelerometer_0/I2C_Master_0/byte_cnt[3]:D
+                                    
+  2.502                        data required time
+
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+Path 1
+  From:                  GYRO_SDA
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/data_out[3]:D
+  Delay (ns):            0.699
+  Slack (ns):
+  Arrival (ns):          0.699
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    1.934
+
+Path 2
+  From:                  GYRO_SDA
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/s_ack_error:D
+  Delay (ns):            1.150
+  Slack (ns):
+  Arrival (ns):          1.150
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    1.492
+
+Path 3
+  From:                  ACCE_SDA
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/s_ack_error:D
+  Delay (ns):            1.280
+  Slack (ns):
+  Arrival (ns):          1.280
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    1.367
+
+Path 4
+  From:                  ACCE_SDA
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/data_out[3]:D
+  Delay (ns):            1.294
+  Slack (ns):
+  Arrival (ns):          1.294
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    1.349
+
+Path 5
+  From:                  GYRO_SDA
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/s_ack_error:E
+  Delay (ns):            1.476
+  Slack (ns):
+  Arrival (ns):          1.476
+  Required (ns):
+  Hold (ns):             0.000
+  External Hold (ns):    1.166
+
+
+Expanded Path 1
+  From: GYRO_SDA
+  To: Sensors_0/Gyro_0/I2C_Master_0/data_out[3]:D
+  data arrival time                              0.699
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        GYRO_SDA (f)
+               +     0.000          net: GYRO_SDA
+  0.000                        GYRO_SDA_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_BI
+  0.218                        GYRO_SDA_pad/U0/U0:Y (f)
+               +     0.000          net: GYRO_SDA_pad/U0/NET3
+  0.218                        GYRO_SDA_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOBI_IB_OB_EB
+  0.232                        GYRO_SDA_pad/U0/U1:Y (f)
+               +     0.467          net: GYRO_SDA_in
+  0.699                        Sensors_0/Gyro_0/I2C_Master_0/data_out[3]:D (f)
+                                    
+  0.699                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          CLK_800KHZ
+               +     0.000          Clock source
+  N/C                          Timing_0/clk_800kHz_i:Q (f)
+               +     1.797          Clock generation
+  N/C
+               +     0.169          net: Timing_0/clk_800kHz_i_i
+  N/C                          Timing_0/clk_800kHz_i_RNIBEP9:A (f)
+               +     0.322          cell: ADLIB:CLKINT
+  N/C                          Timing_0/clk_800kHz_i_RNIBEP9:Y (f)
+               +     0.345          net: Timing_0_clk_800kHz
+  N/C                          Sensors_0/Gyro_0/I2C_Master_0/data_out[3]:CLK (f)
+               +     0.000          Library hold time: ADLIB:DFN0E1C1
+  N/C                          Sensors_0/Gyro_0/I2C_Master_0/data_out[3]:D
+
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+Path 1
+  From:                  Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl:CLK
+  To:                    ACCE_SDA
+  Delay (ns):            2.131
+  Slack (ns):
+  Arrival (ns):          4.615
+  Required (ns):
+  Clock to Out (ns):     4.615
+
+Path 2
+  From:                  Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl_1:CLK
+  To:                    ACCE_SDA
+  Delay (ns):            2.182
+  Slack (ns):
+  Arrival (ns):          4.665
+  Required (ns):
+  Clock to Out (ns):     4.665
+
+Path 3
+  From:                  Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl_2:CLK
+  To:                    ACCE_SDA
+  Delay (ns):            2.196
+  Slack (ns):
+  Arrival (ns):          4.679
+  Required (ns):
+  Clock to Out (ns):     4.679
+
+Path 4
+  From:                  Sensors_0/Gyro_0/I2C_Master_0/sda_cl_1:CLK
+  To:                    GYRO_SDA
+  Delay (ns):            2.216
+  Slack (ns):
+  Arrival (ns):          4.703
+  Required (ns):
+  Clock to Out (ns):     4.703
+
+Path 5
+  From:                  Sensors_0/Gyro_0/I2C_Master_0/sda_cl:CLK
+  To:                    GYRO_SDA
+  Delay (ns):            2.324
+  Slack (ns):
+  Arrival (ns):          4.805
+  Required (ns):
+  Clock to Out (ns):     4.805
+
+
+Expanded Path 1
+  From: Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl:CLK
+  To: ACCE_SDA
+  data arrival time                              4.615
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        CLK_800KHZ
+               +     0.000          Clock source
+  0.000                        Timing_0/clk_800kHz_i:Q (f)
+               +     1.797          Clock generation
+  1.797
+               +     0.137          net: Timing_0/clk_800kHz_i_i
+  1.934                        Timing_0/clk_800kHz_i_RNIBEP9:A (f)
+               +     0.260          cell: ADLIB:CLKINT
+  2.194                        Timing_0/clk_800kHz_i_RNIBEP9:Y (f)
+               +     0.290          net: Timing_0_clk_800kHz
+  2.484                        Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl:CLK (f)
+               +     0.223          cell: ADLIB:DFN0C1
+  2.707                        Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl:Q (f)
+               +     0.130          net: Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl
+  2.837                        Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl_1_RNIBFPP:A (f)
+               +     0.158          cell: ADLIB:AND3
+  2.995                        Sensors_0/Accelerometer_0/I2C_Master_0/sda_cl_1_RNIBFPP:Y (f)
+               +     0.757          net: sda_cl_1_RNIBFPP
+  3.752                        ACCE_SDA_pad/U0/U1:E (f)
+               +     0.165          cell: ADLIB:IOBI_IB_OB_EB
+  3.917                        ACCE_SDA_pad/U0/U1:EOUT (f)
+               +     0.000          net: ACCE_SDA_pad/U0/NET2
+  3.917                        ACCE_SDA_pad/U0/U0:E (f)
+               +     0.698          cell: ADLIB:IOPAD_BI
+  4.615                        ACCE_SDA_pad/U0/U0:PAD (f)
+               +     0.000          net: ACCE_SDA
+  4.615                        ACCE_SDA (f)
+                                    
+  4.615                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          CLK_800KHZ
+               +     0.000          Clock source
+  N/C                          Timing_0/clk_800kHz_i:Q (r)
+               +     1.747          Clock generation
+  N/C
+                                    
+  N/C                          ACCE_SDA (f)
+
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+Path 1
+  From:                  RESET
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/sda_1:CLR
+  Delay (ns):            1.442
+  Slack (ns):
+  Arrival (ns):          1.442
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 1.221
+
+Path 2
+  From:                  RESET
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/sda_1:CLR
+  Delay (ns):            1.423
+  Slack (ns):
+  Arrival (ns):          1.423
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 1.219
+
+Path 3
+  From:                  RESET
+  To:                    Sensors_0/Gyro_0/I2C_Master_0/sda_cl_2:PRE
+  Delay (ns):            1.423
+  Slack (ns):
+  Arrival (ns):          1.423
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 1.219
+
+Path 4
+  From:                  RESET
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/data_out[2]:CLR
+  Delay (ns):            1.425
+  Slack (ns):
+  Arrival (ns):          1.425
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 1.218
+
+Path 5
+  From:                  RESET
+  To:                    Sensors_0/Accelerometer_0/I2C_Master_0/data_out[3]:CLR
+  Delay (ns):            1.425
+  Slack (ns):
+  Arrival (ns):          1.425
+  Required (ns):
+  Removal (ns):          0.000
+  External Removal (ns): 1.218
+
+
+Expanded Path 1
+  From: RESET
+  To: Sensors_0/Accelerometer_0/I2C_Master_0/sda_1:CLR
+  data arrival time                              1.442
+  data required time                         -   N/C
+  slack                                          N/C
+  ________________________________________________________
+  Data arrival time calculation
+  0.000                        RESET (f)
+               +     0.000          net: RESET
+  0.000                        RESET_pad/U0/U0:PAD (f)
+               +     0.218          cell: ADLIB:IOPAD_IN
+  0.218                        RESET_pad/U0/U0:Y (f)
+               +     0.000          net: RESET_pad/U0/NET1
+  0.218                        RESET_pad/U0/U1:YIN (f)
+               +     0.014          cell: ADLIB:IOIN_IB
+  0.232                        RESET_pad/U0/U1:Y (f)
+               +     0.666          net: RESET_c
+  0.898                        CLKINT_1:A (f)
+               +     0.262          cell: ADLIB:CLKINT
+  1.160                        CLKINT_1:Y (f)
+               +     0.282          net: CLKINT_1_Y
+  1.442                        Sensors_0/Accelerometer_0/I2C_Master_0/sda_1:CLR (f)
+                                    
+  1.442                        data arrival time
+  ________________________________________________________
+  Data required time calculation
+  N/C                          CLK_800KHZ
+               +     0.000          Clock source
+  N/C                          Timing_0/clk_800kHz_i:Q (f)
+               +     1.797          Clock generation
+  N/C
+               +     0.169          net: Timing_0/clk_800kHz_i_i
+  N/C                          Timing_0/clk_800kHz_i_RNIBEP9:A (f)
+               +     0.322          cell: ADLIB:CLKINT
+  N/C                          Timing_0/clk_800kHz_i_RNIBEP9:Y (f)
+               +     0.375          net: Timing_0_clk_800kHz
+  N/C                          Sensors_0/Accelerometer_0/I2C_Master_0/sda_1:CLK (f)
+               +     0.000          Library removal time: ADLIB:DFN0E0C1
+  N/C                          Sensors_0/Accelerometer_0/I2C_Master_0/sda_1:CLR
+
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain Timing_0/f_time[1]:Q
+
+SET Register to Register
+
+No Path
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+No Path
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+No Path
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+No Path
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Clock Domain Timing_0/f_time[2]:Q
+
+SET Register to Register
+
+No Path
+
+END SET Register to Register
+
+----------------------------------------------------
+
+SET External Hold
+
+No Path
+
+END SET External Hold
+
+----------------------------------------------------
+
+SET Clock to Output
+
+No Path
+
+END SET Clock to Output
+
+----------------------------------------------------
+
+SET Register to Asynchronous
+
+No Path
+
+END SET Register to Asynchronous
+
+----------------------------------------------------
+
+SET External Removal
+
+No Path
+
+END SET External Removal
+
+----------------------------------------------------
+
+SET Asynchronous to Register
+
+No Path
+
+END SET Asynchronous to Register
+
+----------------------------------------------------
+
+Path set Pin to Pin
+
+SET Input to Output
+
+No Path
+
+END SET Input to Output
+
+----------------------------------------------------
+
+Path set User Sets
+

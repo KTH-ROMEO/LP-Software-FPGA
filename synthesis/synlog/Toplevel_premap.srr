@@ -1,4 +1,4 @@
-# Fri Oct 23 16:40:14 2026
+# Thu Nov 26 15:01:57 2026
 
 Synopsys Microsemi Technology Pre-mapping, Version mapact, Build 2172R, Built Oct 30 2017 10:54:39
 Copyright (C) 1994-2017 Synopsys, Inc. This Synopsys software and all associated documentation are proprietary to Synopsys, Inc. and may only be used pursuant to the terms and conditions of a written license agreement with Synopsys, Inc. All other use, reproduction, modification, or distribution of the Synopsys software or the associated documentation is strictly prohibited.
@@ -17,11 +17,11 @@ Design Input Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s
 
 Mapper Initialization Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 110MB peak: 115MB)
 
-@N: BN115 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\component\work\toplevel\toplevel.vhd":642:0:642:17|Removing instance Data_Hub_Packets_0 (in view: work.Toplevel(rtl)) of type view:work.Data_Hub_Packets(architecture_data_hub_packets) because it does not drive other instances.
-@N: BN115 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\component\work\toplevel\toplevel.vhd":681:0:681:11|Removing instance Dummy_Pins_0 (in view: work.Toplevel(rtl)) of type view:work.Dummy_Pins(behavioral) because it does not drive other instances.
+@N: BN115 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\component\work\toplevel\toplevel.vhd":653:0:653:17|Removing instance Data_Hub_Packets_0 (in view: work.Toplevel(rtl)) of type view:work.Data_Hub_Packets(architecture_data_hub_packets) because it does not drive other instances.
+@N: BN115 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\component\work\toplevel\toplevel.vhd":694:0:694:11|Removing instance Dummy_Pins_0 (in view: work.Toplevel(rtl)) of type view:work.Dummy_Pins(behavioral) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\set_lp_gain.vhd":65:2:65:3|Removing sequential instance L3WR (in view: work.SET_LP_GAIN(behavioral)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\set_lp_gain.vhd":65:2:65:3|Removing sequential instance L4WR (in view: work.SET_LP_GAIN(behavioral)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\sweep_romeo.vhd":87:2:87:3|Removing sequential instance SW_END (in view: work.SWEEP_ROMEO(architecture_sweep_romeo)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
+@N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\sweep_romeo.vhd":89:2:89:3|Removing sequential instance SW_END (in view: work.SWEEP_ROMEO(architecture_sweep_romeo)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\lsm303agr_i2c_interface.vhd":104:8:104:9|Removing sequential instance acc_time[23:0] (in view: work.LSM303AGR_I2C_Interface(architecture_lsm303agr_i2c_interface)) of type view:PrimLib.dffe(prim) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\lsm303agr_i2c_interface.vhd":104:8:104:9|Removing sequential instance acc_x[11:0] (in view: work.LSM303AGR_I2C_Interface(architecture_lsm303agr_i2c_interface)) of type view:PrimLib.dffe(prim) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\lsm303agr_i2c_interface.vhd":104:8:104:9|Removing sequential instance acc_y[11:0] (in view: work.LSM303AGR_I2C_Interface(architecture_lsm303agr_i2c_interface)) of type view:PrimLib.dffe(prim) because it does not drive other instances.
@@ -36,7 +36,7 @@ Mapper Initialization Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\l3gd20h_interface.vhd":81:8:81:9|Removing sequential instance gyro_time[23:0] (in view: work.L3GD20H_Interface(architecture_l3gd20h_interface)) of type view:PrimLib.dffe(prim) because it does not drive other instances.
 @N: BN362 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\l3gd20h_interface.vhd":81:8:81:9|Removing sequential instance temp[7:0] (in view: work.L3GD20H_Interface(architecture_l3gd20h_interface)) of type view:PrimLib.dffe(prim) because it does not drive other instances.
 
-Finished netlist restructuring (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 118MB peak: 119MB)
+Finished netlist restructuring (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 117MB peak: 119MB)
 
 
 
@@ -47,13 +47,11 @@ Start                               Requested     Requested     Clock           
 Clock                               Frequency     Period        Type                                Group                   Load 
 ---------------------------------------------------------------------------------------------------------------------------------
 CLK_800KHZ                          0.8 MHz       1250.000      generated (from Toplevel|CLOCK)     default_clkgroup        72   
-DAC_SET|ADR_inferred_clock[1]       100.0 MHz     10.000        inferred                            Inferred_clkgroup_0     39   
-Timing|s_time_inferred_clock[5]     100.0 MHz     10.000        inferred                            Inferred_clkgroup_1     4    
-Toplevel|CLOCK                      32.0 MHz      31.250        declared                            default_clkgroup        1731 
-Toplevel|FMC_CLK                    36.0 MHz      27.778        declared                            default_clkgroup        58   
+Timing|s_time_inferred_clock[5]     100.0 MHz     10.000        inferred                            Inferred_clkgroup_0     4    
+Toplevel|CLOCK                      32.0 MHz      31.250        declared                            default_clkgroup        1831 
+Toplevel|FMC_CLK                    36.0 MHz      27.778        declared                            default_clkgroup        54   
 =================================================================================================================================
 
-@W: MT530 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\dac_set.vhd":56:2:56:3|Found inferred clock DAC_SET|ADR_inferred_clock[1] which controls 39 sequential elements including Science_0.DAC_SET_0.state[0:4]. This clock has no specified timing constraint which may adversely impact design performance. 
 @W: MT530 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\adc_reset.vhd":37:2:37:3|Found inferred clock Timing|s_time_inferred_clock[5] which controls 4 sequential elements including Science_0.ADC_RESET_0.state[0:2]. This clock has no specified timing constraint which may adversely impact design performance. 
 
 Finished Pre Mapping Phase.
@@ -61,11 +59,20 @@ Finished Pre Mapping Phase.
 
 Starting constraint checker (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 117MB peak: 119MB)
 
-Encoding state machine state[0:2] (in view: work.Packet_Saver(architecture_packet_saver))
+Encoding state machine state[0:6] (in view: work.Packet_Saver(architecture_packet_saver))
 original code -> new code
-   00 -> 00
-   01 -> 01
-   10 -> 10
+   0000001 -> 0000001
+   0000010 -> 0000010
+   0000100 -> 0000100
+   0001000 -> 0001000
+   0010000 -> 0010000
+   0100000 -> 0100000
+   1000000 -> 1000000
+Encoding state machine word_cnt[0:1] (in view: work.Packet_Saver(architecture_packet_saver))
+original code -> new code
+   01 -> 0
+   10 -> 1
+@N: MO225 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\packet_saver.vhd":57:8:57:9|There are no possible illegal states for state machine word_cnt[0:1] (in view: work.Packet_Saver(architecture_packet_saver)); safe FSM implementation is not required.
 Encoding state machine rx_state[0:7] (in view: work.General_Controller(architecture_general_controller))
 original code -> new code
    00000001 -> 00000001
@@ -76,6 +83,11 @@ original code -> new code
    00100000 -> 00100000
    01000000 -> 01000000
    10000000 -> 10000000
+Encoding state machine sweep_start_state[0:2] (in view: work.General_Controller(architecture_general_controller))
+original code -> new code
+   00 -> 00
+   01 -> 01
+   10 -> 10
 Encoding state machine tx_state[0:2] (in view: work.General_Controller(architecture_general_controller))
 original code -> new code
    00 -> 00
@@ -94,7 +106,7 @@ Encoding state machine preamble_cnt[0:1] (in view: work.General_Controller(archi
 original code -> new code
    00 -> 0
    01 -> 1
-@N: MO225 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\general_controller.vhd":447:8:447:9|There are no possible illegal states for state machine preamble_cnt[0:1] (in view: work.General_Controller(architecture_general_controller)); safe FSM implementation is not required.
+@N: MO225 :"c:\users\utente\desktop\romeo_fpga\lp-software-fpga\hdl\general_controller.vhd":458:8:458:9|There are no possible illegal states for state machine preamble_cnt[0:1] (in view: work.General_Controller(architecture_general_controller)); safe FSM implementation is not required.
 Encoding state machine state[0:4] (in view: work.ADC_Data_Packer(architecture_adc_data_packer))
 original code -> new code
    000 -> 00001
@@ -226,6 +238,6 @@ Pre-mapping successful!
 At Mapper Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 35MB peak: 125MB)
 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
-# Fri Oct 23 16:40:15 2026
+# Thu Nov 26 15:01:58 2026
 
 ###########################################################]

@@ -32,6 +32,7 @@ port (
 	CHAN0                   : IN  std_logic_vector(17 downto 0); 
     CHAN4                   : IN  std_logic_vector(17 downto 0);
     exp_new_data            : IN std_logic;
+    ADC_BUSY                : IN std_logic;
 
     N_SAMPLES_POINT         : IN std_logic_vector(15 downto 0);
     N_SKIPPED_SAMPLES       : IN std_logic_vector(15 downto 0);
@@ -46,7 +47,9 @@ port (
     G1          : OUT  std_logic_vector(1 downto 0);
     G2          : OUT  std_logic_vector(1 downto 0);
     SC_packet   : OUT std_logic_vector(63 downto 0);
-    new_SC_packet   : OUT std_logic
+    new_SC_packet   : OUT std_logic;
+    SCIENCE_DRAINED : OUT std_logic
+
 
 
 );
@@ -72,6 +75,9 @@ architecture architecture_ADC_Data_Packer of ADC_Data_Packer is
     constant TWOSPADDING            : std_logic_vector(14 downto 0):= (others => '1');
 
 begin
+
+    SCIENCE_DRAINED <= '1' when SW_EN = '0' and CB_EN = '0' and ADC_BUSY = '0' and exp_new_data = '0' and state = 0 else '0';
+
     --Skipped <= n_skipped;
     --Point_samples <= n_point_samples;
     process (CLK, RESET)
@@ -96,11 +102,11 @@ begin
             --Point_samples <=n_point_samples;--DEBUG
             --skipped <= n_skipped;--Debug
             --DSTATE <= std_logic_vector(to_unsigned(state, DSTATE'length));
-            if SW_EN ='1' or CB_EN='1' then     
+            if SW_EN = '1' or CB_EN = '1' or ADC_BUSY = '1' or exp_new_data = '1' or state /= 0 then  
                             
                 case state is
-                    when 0 => -- idle
-                        if exp_new_data ='1' then
+                    when 0 =>
+                        if exp_new_data = '1' then
                             state <= 1;
                         else
                             state <= 0;
@@ -142,15 +148,13 @@ begin
                             state <= 0;
                         end if;
                     when 4 =>
-
-                        -- Gain update after point recorded
-                        --G1 <= g1i;
-                        --G2 <= g2i;
-                        -----------------------------------
-                        if n_points = N_POINT_STEP then -- check the condition for CB, it is not apparent to me
+                        if SW_EN = '0' and CB_EN = '0' then
+                            n_points <= (others => '0');
+                            n_skipped <= (others => '0');
+                            state <= 0;
+                        elsif n_points = N_POINT_STEP then
                             n_points <= x"0000";
-                            if STEP_END = '1' or CB_EN='1' then
-                                -- Gain update at the end of the step
+                            if STEP_END = '1' or CB_EN = '1' then
                                 G1 <= g1i;
                                 G2 <= g2i;
                                 n_skipped <= (others => '0');
@@ -159,7 +163,7 @@ begin
                         else
                             state <= 0;
                         end if;
-                        new_SC_packet <='0';
+                        new_SC_packet <= '0';
                     when 5 =>
                         
 

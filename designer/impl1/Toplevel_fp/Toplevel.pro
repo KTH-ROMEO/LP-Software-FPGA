@@ -16,10 +16,10 @@
     </SerializationOption>
     <programmer status="enable" type="FlashPro5" revision="UndefRev" connection="usb2.0">
         <name>
-            S20059FFJ4
+            S200AM9BL6
         </name>
         <id>
-            S20059FFJ4
+            S200AM9BL6
         </id>
     </programmer>
     <configuration>

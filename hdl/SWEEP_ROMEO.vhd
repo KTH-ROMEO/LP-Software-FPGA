@@ -32,6 +32,7 @@ port (
         RD0             : in  std_logic_vector(15 downto 0);    -- Data from Table0
         RD1             : in  std_logic_vector(15 downto 0);    -- Data from Table1
         N_STEPS         : in  std_logic_vector(7 downto 0);
+        N_SWEEPS        : in  std_logic_vector(15 downto 0);
         N_SAMPLES_SW    : in  std_logic_vector(15 downto 0);
         N_SAMPLES_CB    : in  std_logic_vector(15 downto 0);
         CBIASV0         : in  std_logic_vector(15 downto 0);    -- Voltage for CBias0
@@ -70,6 +71,7 @@ architecture architecture_SWEEP_ROMEO of SWEEP_ROMEO is
     signal sweep_end, SW_active                     : std_logic;
     signal sweep_table_read_wait                    : integer range 0 to 3;  -- Buffer to read from table
     signal sweep_state    : sweep_state_type := Check_step_start;
+    signal sweeps_remaining : integer range 0 to 65535 := 0;
 ---------------------------------------------------------------------
 
 begin
@@ -99,16 +101,24 @@ begin
             SW_active<= '0';
             STEP_END <= '0';
             SW_END <= '0';
+            sweeps_remaining <= 0;
+            sweep_end <= '0';
             
 		elsif rising_edge(CLK) then
             -- Block to update_DAC the DAC values #update_DAC --TODO: Should only be active if SW_active or CB_ENABLE ='1'
             update <= CLK_SLOW;
-            if SW_ENABLE='1' then
+
+            if SW_ENABLE='1' and SW_active='0' and N_SWEEPS /= x"00" then
                 SW_active <= '1';
+                sweeps_remaining <= to_integer(unsigned(N_SWEEPS)) - 1;
+            end if;
+            
+            if SW_ENABLE='1' or SW_active='1' then
                 N_SAMPLES <= N_SAMPLES_SW;
             else
                 N_SAMPLES <= N_SAMPLES_CB;
             end if;
+
             if (CLK_SLOW = '1') and (update = '0') then 
                 Wait_until_next_step <='0';
                 if sweep_end='1' then
@@ -116,6 +126,7 @@ begin
                     SW_END <= '1';
                 end if;
             end if;
+
             if SW_active= '1' or CB_ENABLE= '1' then
                 if Wait_until_next_step ='0' then
                     if CB_ENABLE= '1' then
@@ -176,9 +187,20 @@ begin
                                 Wait_until_next_step <= '1';
                                 update_DAC <= '0';
                                 sweep_state <= Check_step_start;
+
                             when End_Sweep =>
                                 Wait_until_next_step <= '1';
-                                sweep_end <= '1';
+                                if sweeps_remaining > 0 then
+                                    sweeps_remaining <= sweeps_remaining - 1;
+                                    sweep_state <= Check_step_start;
+                                    sweep_end <= '0';
+                                    STEP_END <= '0';
+                                    update_DAC <= '0';
+                                else
+                                    sweep_end <= '1';
+                                end if;
+
+
                             when others =>
                                 sweep_table_read_wait <= 0;
                                 REN <= '0';
